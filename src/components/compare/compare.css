@@ -1,0 +1,345 @@
+.cmp .eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cmp .segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
+.cmp .segmented button { padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--ink-3); transition: all 0.2s; letter-spacing: 0; text-transform: none; }
+.cmp .segmented button:hover { color: var(--ink); }
+.cmp .segmented button.on { background: rgba(160, 200, 255, 0.16); color: var(--ink); }
+.cmp .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes cap-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+.cmp .xsec .edge { fill: none; stroke: none; }
+.cmp .xsec [data-layer] { transition: opacity 0.6s var(--ease), filter 0.6s var(--ease); }
+.cmp .xsec.has-focus [data-layer] { opacity: 0.32; }
+.cmp .xsec.has-focus .infra { opacity: 0.4; }
+.cmp .xsec.focus-surface [data-layer="surface"],
+.cmp .xsec.focus-foundation [data-layer="foundation"],
+.cmp .xsec.focus-planted [data-layer="planted"],
+.cmp .xsec.focus-substrate [data-layer="substrate"],
+.cmp .xsec.focus-rootzone [data-layer="rootzone"],
+.cmp .xsec.focus-rootzone [data-layer="substrate"],
+.cmp .xsec.focus-deep [data-layer="deep"] { opacity: 1; filter: brightness(1.25); }
+.cmp .xsec.focus-surface [data-layer="surface"] .edge,
+.cmp .xsec.focus-foundation [data-layer="foundation"] .edge,
+.cmp .xsec.focus-planted [data-layer="planted"] .edge,
+.cmp .xsec.focus-substrate [data-layer="substrate"] .edge,
+.cmp .xsec.focus-rootzone [data-layer="rootzone"] .edge,
+.cmp .xsec.focus-deep [data-layer="deep"] .edge { stroke: #9fefff; stroke-width: 1.4; stroke-dasharray: 4 4; opacity: 0.85; }
+.cmp .xsec .slots circle { fill: #5fb8ff; }
+.cmp .xsec .roots path { stroke: #9a7656; transition: stroke 0.8s var(--ease), filter 0.8s var(--ease); }
+.cmp .xsec .roots .root-l3 { opacity: 0.75; }
+.cmp .xsec .roots { transition: filter 0.8s var(--ease); }
+.cmp .xsec .canopy { transform-origin: 710px 120px; animation: sway 6s ease-in-out infinite; }
+.cmp .sx-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 500; color: var(--ink-2); border: 1px solid var(--line);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.cmp .sx-chip { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: var(--ink-3); border: 1px solid var(--line); transition: background 0.2s, color 0.2s; }
+.cmp .sx-chip:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.cmp .sx-caption {
+  position: absolute; z-index: 2; left: 12px; top: 12px; max-width: min(420px, calc(100% - 24px));
+  padding: 10px 14px; border-radius: 12px;
+  background: rgba(6, 11, 20, 0.82); border: 1px solid var(--line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.cmp .sx-caption p { margin: 0; font-family: var(--text); font-size: 15.77px; line-height: 20.5px; color: #fff; animation: cap-in 0.6s var(--ease); }
+.cmp .sx-caption p b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; font-family: var(--font); font-size: 11px; color: #04121f; background: var(--accent); vertical-align: 1px; }
+.cmp .sx-caption p strong { font-weight: 600; }
+.cmp .sx-steps { display: flex; gap: 4px; margin-bottom: 8px; }
+.cmp .sx-steps span { width: 18px; height: 3px; border-radius: 2px; background: rgba(160, 185, 230, 0.2); transition: background 0.4s; }
+.cmp .sx-steps span.done { background: rgba(127, 220, 255, 0.5); }
+.cmp .sx-steps span.on { background: var(--accent); }
+
+/* Before / after comparison. Colours of the water match drawWater.ts. */
+.cmp {
+  --runoff: #22d3ee;
+  --soil: #38bdf8;
+  --root: #34d399;
+  --sewer: #93a4ba;
+  --page: #0b141b;
+  --panel: #101c26;
+  --before: var(--runoff);
+  --after: var(--root);
+  --muted: #94a3b8;
+  --rain-accent: var(--before);
+  --rain-muted: var(--muted);
+  position: fixed; inset: 0; z-index: 30; overflow: auto;
+  color: var(--ink); background: var(--page);
+  animation: cmp-in 0.5s var(--ease) both;
+}
+[data-theme='light'] .cmp { --page: #e9eae2; --panel: #f4f4ee; --before: #17627a; --after: #2f6b45; --muted: #565d4c; }
+@keyframes cmp-in { from { opacity: 0; } }
+.cmp-page { display: grid; gap: 14px; max-width: 1560px; margin: 0 auto; padding: 20px clamp(14px, 2.6vw, 40px) calc(28px + var(--safe-b)); }
+.cmp .eyebrow { margin: 0; color: var(--muted); }
+.cmp h1, .cmp h2, .cmp h3 { margin: 0; font-family: var(--display); font-weight: 600; }
+.cmp [hidden] { display: none; }
+
+.cmp-head { display: grid; gap: 8px; }
+.cmp-head__row { display: flex; justify-content: space-between; align-items: center; gap: 10px 28px; flex-wrap: wrap; }
+.cmp-head__row--title { align-items: flex-end; }
+.cmp-head h1 { margin: 0 0 4px; font-size: clamp(25px, 2.7vw, 38px); line-height: 1.1; letter-spacing: -0.025em; }
+.cmp-head h1:focus { outline: none; }
+.cmp-head h1 + p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.cmp-head nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.cmp .sx-chip { padding: 8px 13px; font-size: 12.5px; color: var(--ink-2); }
+
+.cmp .segmented button { padding: 8px 15px; font-size: 13px; color: var(--muted); }
+.cmp .segmented button.on { color: var(--ink); }
+.cmp .segmented.is-compare button { padding-inline: 20px; }
+.cmp .segmented.is-compare button.on { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #04212a; background: var(--runoff); }
+[data-theme='light'] .cmp .segmented.is-compare button.on { color: #fff; background: var(--before); }
+.segmented.is-compare svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* the journey of the water: three icons on one stream, from cyan over turquoise to mint */
+.cmp-journey { --c1: #22d3ee; --c2: #2dd4bf; --c3: #34d399; --flow: cubic-bezier(0.4, 0, 0.3, 1); width: 100%; max-width: 860px; margin: 2px auto 0; }
+[data-theme='light'] .cmp-journey { --c1: #17627a; --c2: #1f6862; --c3: #2f6b45; }
+/* the conventional street: from cyan to a muted blue, and faster */
+.cmp-journey--before { --c2: #5fa3c7; --c3: #7f9dbd; }
+[data-theme='light'] .cmp-journey--before { --c2: #3a6480; --c3: #4d627a; }
+.cmp-journey ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cmp-journey li { --c: var(--c1); position: relative; display: flex; justify-content: center; }
+.cmp-journey li:nth-child(2) { --c: var(--c2); --from: var(--c1); --p: var(--p1, 0); }
+.cmp-journey li:nth-child(3) { --c: var(--c3); --from: var(--c2); --p: var(--p2, 0); }
+/* the line leading to a step: a still bed, and the water in it with a soft front */
+.cmp-journey li + li::before, .cmp-journey li + li::after { content: ''; position: absolute; top: 25px; left: calc(-50% + 42px); width: calc(100% - 84px); height: 1px; background: var(--line); }
+.cmp-journey li + li::after {
+  height: 1.5px; border-radius: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, white 55%, transparent), transparent) -60px 0 / 60px 100% no-repeat, linear-gradient(90deg, var(--from), var(--c));
+  mask-image: linear-gradient(90deg, #000 calc(var(--p) * 130% - 30%), transparent calc(var(--p) * 130%));
+}
+.cmp-journey li.is-on + li::after { animation: journey-stream 4.5s var(--flow) infinite; }
+.cmp-journey--before li.is-on + li::after { animation-duration: 1.9s; }
+.cmp-journey button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 6px; border-radius: 14px; font-size: 14.5px; line-height: 1.25; font-weight: 500; color: var(--muted); transition: color 0.9s var(--flow); }
+.cmp-journey .is-on button { color: var(--ink); }
+.cmp-journey button:hover { color: var(--ink); transition-duration: 0.3s; }
+.cmp-journey__icon { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border: 1.25px solid var(--line); border-radius: 50%; transition: color 0.9s var(--flow), border-color 0.9s var(--flow), background 0.9s var(--flow); }
+.cmp-journey__icon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 34%, transparent); opacity: 0; transition: opacity 1.2s var(--flow); }
+.cmp-journey svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-journey button:hover .cmp-journey__icon, .cmp-journey .is-done .cmp-journey__icon { color: color-mix(in srgb, var(--c) 75%, var(--muted)); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.cmp-journey .is-on .cmp-journey__icon { color: var(--c); border-color: color-mix(in srgb, var(--c) 80%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); }
+.cmp-journey .is-on .cmp-journey__icon::after { opacity: 0.7; }
+[data-theme='light'] .cmp-journey__icon::after { display: none; }
+
+.cmp-journey__text { display: grid; margin-top: 10px; text-align: center; font-size: 14.5px; line-height: 21px; color: var(--ink-2); }
+.cmp-journey__text p { grid-area: 1 / 1; margin: 0; opacity: 0; text-wrap: balance; transition: opacity 0.45s var(--flow); }
+.cmp-journey__text p.is-on { opacity: 1; transition: opacity 0.8s var(--flow) 0.45s; }
+
+/* comparing: one framed timeline across both streets */
+.is-compare .cmp-journey { max-width: none; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
+.cmp-journey__label b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.cmp-journey__label small { display: none; font-size: 13.5px; line-height: 19px; font-weight: 400; color: var(--ink-2); }
+/* the icons keep their circle and colour in every state; the outline around the step shows where the water is */
+.is-compare .cmp-journey li .cmp-journey__icon, .is-compare .cmp-journey li button:hover .cmp-journey__icon { color: color-mix(in srgb, var(--c) 75%, var(--muted)); border-color: color-mix(in srgb, var(--c) 35%, transparent); background: none; }
+.is-compare .cmp-journey li.is-on .cmp-journey__icon, .is-compare .cmp-journey li.is-on button:hover .cmp-journey__icon { color: var(--c); border-color: color-mix(in srgb, var(--c) 80%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); }
+@media (min-width: 901px) {
+  .is-compare .cmp-journey ol { display: flex; }
+  .is-compare .cmp-journey li { flex: none; }
+  .is-compare .cmp-journey li + li { flex: 1; display: grid; grid-template-columns: minmax(40px, 1fr) auto; align-items: center; }
+  .is-compare .cmp-journey li + li::before, .is-compare .cmp-journey li + li::after { position: static; grid-area: 1 / 1; width: auto; margin: 0 16px; }
+  .is-compare .cmp-journey button { grid-column: 2; flex-direction: row; gap: 14px; padding: 8px 26px 8px 8px; border: 1.5px solid transparent; border-radius: 999px; text-align: left; white-space: nowrap; transition: color 0.9s var(--flow), border-color 0.9s var(--flow), background 0.9s var(--flow); }
+  .is-compare .cmp-journey .is-on button { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); }
+}
+@media (min-width: 1161px) { .cmp-journey__label small { display: block; } }
+
+/* what moves inside the active icon */
+.cmp-journey--before .is-on:last-child .cmp-journey__icon::after { opacity: 0.3; }
+.cmp-journey__pipe { stroke-dasharray: 3 2.5; }
+.cmp-journey__wisp { opacity: 0.45; }
+.cmp-journey__rest { transform-origin: 16px 22px; }
+.is-on .cmp-journey__fall { stroke-dasharray: 0.5 0.5; animation: journey-fall 0.9s linear infinite; }
+.is-on .cmp-journey__pipe { animation: journey-pipe 0.9s linear infinite; }
+.is-on .cmp-journey__rest { animation: journey-rest 6s ease-in-out infinite; }
+.is-on .cmp-journey__wisp { animation: journey-wisp 6s ease-in-out infinite; }
+.cmp-journey__ripple { opacity: 0; transform-origin: 16px 20px; stroke-width: 0.9; }
+.cmp-journey__still { opacity: 0.4; }
+.cmp-journey li:not(.is-on) .cmp-journey__still { opacity: 1; }
+.cmp-journey li:not(.is-on) .cmp-journey__air { opacity: 0; }
+.cmp-journey__air { stroke-dasharray: 1; }
+.is-on .cmp-journey__rain { animation: journey-rain 1.8s ease-in-out calc(var(--i) * -0.7s) infinite; }
+.is-on .cmp-journey__drop { animation: journey-drop 5s var(--flow) infinite; }
+.is-on .cmp-journey__ripple { animation: journey-ripple 5s ease-out infinite; }
+.is-on .cmp-journey__ripple.is-second { animation-delay: 0.6s; }
+.is-on .cmp-journey__air { animation: journey-air 5s var(--flow) calc(var(--i) * 0.45s) infinite both; }
+.cmp-journey--after .is-on:last-child .cmp-journey__icon::after { animation: journey-breathe 5s ease-in-out infinite; }
+.cmp-journey.is-paused :is(li, li *)::after, .cmp-journey.is-paused li * { animation-play-state: paused !important; }
+@keyframes journey-stream { 60%, 100% { background-position: calc(100% + 60px) 0, 0 0; } }
+@keyframes journey-rain { 0% { transform: translate(0.5px, -1.8px); opacity: 0.25; } 50% { opacity: 1; } 100% { transform: translate(-0.5px, 1.8px); opacity: 0.25; } }
+@keyframes journey-drop { 0%, 25% { transform: none; opacity: 1; } 55% { transform: translateY(9px); opacity: 0.9; } 68% { transform: translateY(14px) scale(1, 0.9); opacity: 0; } 69% { transform: translateY(-2px); opacity: 0; } 92%, 100% { transform: none; opacity: 1; } }
+@keyframes journey-ripple { 0%, 50% { transform: scale(0.15); opacity: 0; } 60% { opacity: 0.6; } 88%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes journey-air { 0% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } 45%, 65% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes journey-fall { to { stroke-dashoffset: -1; } }
+@keyframes journey-pipe { to { stroke-dashoffset: 5.5; } }
+@keyframes journey-rest { 0%, 100% { transform: none; } 50% { transform: scale(0.72); opacity: 0.6; } }
+@keyframes journey-wisp { 0%, 100% { transform: translateY(1px); opacity: 0.15; } 50% { transform: translateY(-1px); opacity: 0.5; } }
+@keyframes journey-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+
+.cmp-streets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cmp-streets:not(.is-compare) { grid-template-columns: minmax(0, 1fr); }
+.cmp-street { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); container-type: inline-size; }
+.cmp-street header { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 12px 18px; }
+.cmp-street h2 { font-size: 19px; letter-spacing: -0.01em; }
+.cmp-badge { padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--ink); }
+.cmp-street--after .cmp-badge { color: var(--after); border-color: color-mix(in srgb, var(--after) 45%, transparent); }
+.cmp-stage { position: relative; width: 100%; }
+/* the step card sits over the building, clear of the path the drop takes */
+.cmp .cmp-caption { position: absolute; z-index: 2; top: 10px; left: 10px; right: auto; bottom: auto; transform: none; width: 37%; max-width: 330px; margin: 0; padding: 10px 13px; }
+.cmp .cmp-caption p { font-size: 14px; line-height: 19px; }
+@container (max-width: 600px) {
+  .cmp .cmp-caption { position: static; width: auto; max-width: none; min-height: 76px; margin: 0 12px 10px; }
+}
+.cmp-scene { position: relative; overflow: hidden; container-type: inline-size; width: 100%; aspect-ratio: 936 / 400; border-radius: 14px; background: #111d33; }
+/* one street on its own: as large as fits together with the controls */
+.cmp-streets:not(.is-compare) .cmp-stage { width: min(100%, max(48vh * 2.34, 320px)); margin: 0 auto; }
+.cmp-scene .xsec, .app.is-guided .cmp-scene .xsec { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
+.cmp-scene .xsec.focus-infra .infra { opacity: 1; filter: brightness(1.7); }
+.cmp-scene .entry-mark, .cmp-scene .entry-glow { display: none; }
+.cmp-water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.cmp-leaders { fill: none; stroke: #dbe5f1; stroke-width: 1.2; opacity: 0.6; }
+.cmp-status { flex: 1; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 10px 18px; font-size: 15px; line-height: 1.45; font-weight: 500; }
+.cmp-status p { margin: 0; }
+.cmp-status svg { flex: none; fill: none; stroke: var(--before); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-street--after .cmp-status svg { stroke: var(--after); }
+.cmp-street--before .cmp-status { color: var(--before); }
+.cmp-street--after .cmp-status { color: var(--after); }
+.cmp-status.is-info { color: var(--ink); font-weight: 400; }
+
+.cmp-note {
+  position: absolute; display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 0;
+  transform: translate(-5px, -50%); border-radius: 999px; white-space: nowrap;
+  font-size: 12px; line-height: 1.2; color: #dbe5f1; text-shadow: 0 0 3px #060a12, 0 0 6px #060a12, 0 1px 2px #060a12;
+}
+.cmp-note i { flex: none; width: 10px; height: 10px; border: 2px solid #dbe5f1; border-radius: 50%; background: #0b141b; transition: background 0.2s, border-color 0.2s; }
+.cmp-note--left { flex-direction: row-reverse; padding: 4px 0 4px 8px; transform: translate(calc(-100% + 5px), -50%); }
+.cmp-note--soil { color: #d9b48f; }
+.cmp-note--soil i { border-color: #d9b48f; }
+.cmp-note--root { color: #8ff0c4; }
+.cmp-note--root i { border-color: #8ff0c4; }
+.cmp-note:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.cmp-note[aria-pressed='true'] { color: #fff; font-weight: 600; }
+.cmp-note[aria-pressed='true'] i { border-color: #fff; background: var(--runoff); }
+.cmp-note:focus-visible { outline-color: #7fdcff; }
+/* small drawings keep the markers and show the name only when selected */
+@container (max-width: 560px) {
+  .cmp-note { padding: 7px; transform: translate(-50%, -50%); }
+  .cmp-note span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* how an annotation appears: the dot, then its line, then its text. Afterwards nothing of this remains. */
+.cmp-scene { --organic: cubic-bezier(0.4, 0, 0.3, 1); }
+.cmp-note.is-emerging i { animation: note-fade 0.4s var(--organic) both; }
+.cmp-leaders .is-emerging { animation: note-unfold 0.6s var(--organic) 0.3s both; }
+.cmp-note.is-emerging span { animation: note-fade 0.8s var(--organic) 0.3s both; }
+.cmp-note.is-emerging.has-line span { animation-delay: 0.7s; }
+.cmp-scene.is-paused .is-emerging, .cmp-scene.is-paused .is-emerging * { animation-play-state: paused; }
+@keyframes note-fade { from { opacity: 0; } }
+@keyframes note-unfold { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+
+.cmp-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px 22px; flex-wrap: wrap; padding: 8px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.cmp-controls__play { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+/* three groups: play, rainfall, science. The lines between them only show while they share one row. */
+.cmp-controls__rain { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--ink-2); }
+@media (min-width: 1240px) {
+  .cmp-controls { flex-wrap: nowrap; }
+  .cmp-controls__rain { flex: 1; justify-content: center; border: solid var(--line); border-width: 0 1px; }
+  .cmp-controls .sx-btn, .cmp-controls__rain > span { white-space: nowrap; }
+}
+.cmp .sx-btn { padding: 9px 15px; font-size: 13px; color: var(--ink); }
+.cmp .sx-btn:disabled { opacity: 0.45; cursor: default; }
+.cmp .cmp-controls__play { gap: 12px; }
+.cmp .cmp-controls__play .sx-btn { padding: 10px 19px; gap: 9px; font-size: 14px; border-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+.cmp .cmp-controls__play .sx-btn[aria-pressed='true'] { color: var(--before); border-color: currentColor; }
+.cmp .cmp-controls__play .cmp-play { font-weight: 600; color: #04212a; background: var(--runoff); border-color: transparent; }
+[data-theme='light'] .cmp .cmp-controls__play .cmp-play { color: #fff; background: var(--before); }
+
+.cmp .cmp-science { color: var(--after); border-color: color-mix(in srgb, var(--after) 45%, transparent); }
+
+/* side panel: the streets stay in view beside it */
+.cmp-panel {
+  position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; overflow: hidden; color: var(--ink); background: var(--panel); font-size: 15px; line-height: 1.5;
+  transform: translateX(100%); transition: transform 0.4s var(--ease), overlay 0.4s allow-discrete, display 0.4s allow-discrete;
+}
+.cmp-panel[open] { display: flex; flex-direction: column; transform: none; }
+@starting-style { .cmp-panel[open] { transform: translateX(100%); } }
+.cmp-panel::backdrop { background: rgba(4, 9, 14, 0.6); }
+.cmp-panel header { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px 14px 34px; }
+.cmp-panel header h2 { font-size: 26px; letter-spacing: -0.02em; }
+.cmp-panel header button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.cmp-panel header button:hover { background: var(--line); }
+.cmp-panel__body { flex: 1; min-height: 0; display: grid; align-content: start; gap: 30px; overflow: auto; overscroll-behavior: contain; padding: 14px 24px calc(40px + var(--safe-b)) 34px; }
+.cmp-panel h3 { margin-bottom: 10px; font-size: 18px; }
+.cmp-panel p, .cmp-panel dl, .cmp-panel ul { margin: 0; }
+.cmp-panel__lead { font-size: 16px; color: var(--ink-2); }
+.cmp-panel dl { display: grid; gap: 11px; }
+.cmp-panel dt { font-weight: 600; }
+.cmp-panel dd { margin: 0; color: var(--ink-2); }
+.cmp-panel__list { display: grid; gap: 8px; padding-left: 18px; color: var(--ink-2); }
+.cmp-panel .cmp-panel__note { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+.cmp-key { display: grid; gap: 9px; padding: 0; list-style: none; }
+.cmp-key li { display: flex; align-items: center; gap: 13px; }
+.cmp-key i { flex: none; width: 32px; height: 4px; border-radius: 2px; background: var(--runoff); }
+.cmp-key .sink { height: 6px; border-radius: 0; background: radial-gradient(circle, var(--soil) 2.6px, transparent 3.1px) 0 0 / 10.66px 6px; }
+.cmp-key .stored { height: 16px; border-radius: 8px; background: radial-gradient(closest-side, var(--soil), color-mix(in srgb, var(--soil) 15%, transparent)); }
+.cmp-key .root { background: var(--root); }
+.cmp-key .air { height: 8px; border-radius: 0; background: radial-gradient(circle, transparent 1.9px, #7fd9b5 2.3px 3.2px, transparent 3.7px) 0 0 / 10.66px 8px; }
+.cmp-summary table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp-summary th, .cmp-summary td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.cmp-summary thead th { border: 0; padding-block: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.cmp-summary tbody th { width: 32%; font-weight: 500; }
+.cmp-summary td { width: 34%; }
+.cmp-pips { display: inline-flex; gap: 3px; margin-right: 10px; }
+.cmp-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); opacity: 0.6; transition: background 0.4s, border-color 0.4s; }
+.cmp-pips i.on { opacity: 1; }
+.cmp-cell--before .on { background: var(--before); border-color: var(--before); }
+.cmp-cell--after .on { background: var(--after); border-color: var(--after); }
+.cmp-panel .cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
+.cmp-legend li { display: flex; align-items: center; gap: 7px; }
+.cmp-legend li i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; }
+.cmp-legend .runoff { color: var(--runoff); background: currentColor; }
+.cmp-legend .soil { color: var(--soil); background: currentColor; }
+.cmp-legend .root { color: var(--root); background: currentColor; }
+.cmp-legend .sewer { color: var(--sewer); background: currentColor; }
+.cmp-legend .vapour { color: var(--root); }
+
+/* the map behind is covered completely */
+.ug-host.is-comparing { visibility: hidden; }
+.ug-host.is-comparing * { visibility: hidden !important; }
+
+@media (max-width: 900px) {
+  .cmp-streets { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .cmp .segmented button { padding: 8px 11px; font-size: 12.5px; }
+  .cmp-journey li + li::before, .cmp-journey li + li::after { left: calc(-50% + 34px); width: calc(100% - 68px); }
+  .cmp-journey button { font-size: 13px; }
+  .cmp-street header { padding: 11px 14px 9px; }
+  .cmp-status { gap: 12px; padding: 10px 14px; font-size: 14px; }
+  .cmp-controls__rain > span { display: none; }
+  .cmp-summary table { font-size: 13px; }
+  .cmp-panel__body { padding-inline: 18px; }
+  .cmp-panel header { padding: 14px 10px 8px 18px; }
+  .cmp-pips { display: flex; margin: 0 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp { animation: none; }
+  .cmp-panel { transition: none; }
+  .cmp-note *, .cmp-leaders path { animation: none !important; }
+  .cmp-journey *, .cmp-journey *::after { animation: none !important; transition: none !important; }
+  .cmp-pips i { transition: none; }
+}
+
+.cmp .sx-chip[aria-current="page"] { color: var(--ink); border-color: var(--before); }
+.cmp .sx-chip:hover { text-decoration: none; border-color: var(--before); }
+.cmp .segmented button { border-radius: 999px; min-height: 35px; }
+.cmp .sx-btn[aria-disabled='true'] { opacity: 0.52; cursor: default; }
+[data-theme='light'] .cmp .sx-caption { background: var(--panel); }
+[data-theme='light'] .cmp .sx-caption p { color: var(--ink); }
+@keyframes sway { 50% { transform: rotate(1.2deg); } }
+.cmp .is-paused .canopy { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cmp .canopy, .cmp .sx-caption p { animation: none; }
+}

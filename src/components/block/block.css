@@ -1,0 +1,85 @@
+/* Underground page: a 3D block with labels and water paths kept on its cut face. Frame and palette come from beneath.css. */
+.ug { --ug-text: #c8d3e3; --ug-on: rgba(34, 228, 255, 0.1); --ug-segment: rgba(160, 200, 255, 0.16); }
+[data-theme='light'] .ug { --ug-text: #4a5040; --ug-on: #d8e5e9; --ug-segment: #d3d9cf; }
+.ug__card {
+  position: absolute; z-index: 12; top: 84px; border-radius: 18px;
+  background: var(--glass); border: 1px solid var(--rule); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+[data-theme='light'] .ug__card { box-shadow: 0 8px 30px rgba(49, 59, 45, 0.12); }
+.ug__head { left: var(--margin); max-width: 380px; padding: 16px 18px; pointer-events: none; }
+.ug__head h1 { margin: 4px 0 6px; font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.ug__head p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--secondary); }
+.ug__head .ug__eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+
+.ug__panel { right: var(--margin); display: flex; flex-direction: column; gap: 12px; width: min(340px, 30vw); max-height: calc(100dvh - 184px); overflow: auto; padding: 14px; }
+.ug__panel > * { flex-shrink: 0; }
+.ug__segmented { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--rule); }
+.ug__segmented button { padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--secondary); transition: background 0.2s, color 0.2s; }
+.ug__segmented button:hover { color: var(--charcoal); }
+.ug__segmented button[aria-pressed='true'] { color: var(--charcoal); background: var(--ug-segment); }
+.ug__views button { flex: 1; padding-block: 7px; }
+.ug__list { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.ug__list button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 7px 11px 7px 9px; border: 1px solid var(--rule); border-radius: 10px; font-size: 13px; text-align: left; color: var(--ug-text); transition: border-color 0.2s, background 0.2s; }
+.ug__list button:hover { color: var(--charcoal); border-color: var(--olive); }
+.ug__list button[aria-pressed='true'] { color: var(--charcoal); border-color: var(--olive); background: var(--ug-on); }
+.ug__n { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; color: #060a12; }
+.ug__text { min-height: 84px; margin: 0; font-family: var(--text); font-size: 14px; line-height: 1.5; color: var(--ug-text); }
+.ug__text strong { font-family: var(--font); color: var(--charcoal); }
+
+.ug__swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.ug__swatch--surface { background: #3a404b; box-shadow: inset 0 2px 0 #7d889c; }
+.ug__swatch--foundation { background: radial-gradient(circle at 30% 35%, #5a554d 25%, transparent 28%), radial-gradient(circle at 70% 65%, #48443e 25%, transparent 28%), #2f2c28; }
+.ug__swatch--planted { background: #3a2c1f; box-shadow: inset 0 2px 0 #2f6d4e; }
+.ug__swatch--substrate { background: radial-gradient(circle at 30% 40%, #6c5a47 30%, transparent 32%), radial-gradient(circle at 72% 70%, #5fb8ff 16%, transparent 19%), #3a2e23; }
+.ug__swatch--rootzone { background: #3a2e23; box-shadow: inset 0 0 0 1.5px #9a7656; }
+.ug__swatch--deep { background: #0f0c0a; box-shadow: inset 0 0 0 1px #3a3027; }
+
+.ug__labels, .ug__flows { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; transition: opacity 0.5s var(--ease); }
+.ug__labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ug__labels g, .ug__flows > g { transition: opacity 0.25s; }
+.ug__labels line { stroke: var(--secondary); stroke-opacity: 0.7; }
+.ug__labels circle { fill: #e6edf8; stroke: #060a12; stroke-width: 1.5; }
+.ug__labels g.is-on line { stroke: var(--olive); stroke-opacity: 1; }
+.ug__labels g.is-on circle { fill: var(--olive); }
+.ug__labels .is-dim { opacity: 0.4; }
+.ug__tag {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px;
+  border: 1px solid var(--rule); border-radius: 999px; font-size: 11.5px; white-space: nowrap; background: var(--glass-strong);
+  pointer-events: auto; transition: opacity 0.25s, border-color 0.25s;
+}
+.ug__tag:hover, .ug__tag.is-on { border-color: var(--olive); }
+.ug__flows { opacity: 0; }
+.ug.is-flows .ug__flows { opacity: 1; }
+.ug:is(.is-flows, .is-untagged) .ug__labels { opacity: 0; }
+.ug:is(.is-flows, .is-untagged) .ug__tag { pointer-events: none; }
+.ug .beneath__controls button:disabled { opacity: 0.45; cursor: default; }
+.ug__flows > g.is-dim { opacity: 0.22; }
+.ug__flows path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.ug__flow-glow { stroke-width: 9; opacity: 0.22; }
+.ug__flow-line { stroke-width: 2.6; stroke-dasharray: 2 9; animation: ug-flow 0.9s linear infinite; }
+.ug__flows > g.is-dashed .ug__flow-line { stroke-dasharray: 1 10; animation-duration: 2.4s; }
+.ug__flows > g.is-on .ug__flow-glow { stroke-width: 12; opacity: 0.38; }
+.ug__flows > g.is-on .ug__flow-line { stroke-width: 3.4; }
+@keyframes ug-flow { to { stroke-dashoffset: -11; } }
+.ug__badge { cursor: pointer; }
+.ug.is-flows .ug__badge { pointer-events: auto; }
+.ug__badge circle { fill: currentColor; stroke: #060a12; stroke-width: 2; }
+.ug__badge text { fill: #060a12; font: 700 11px var(--font); }
+
+@media (max-width: 760px) {
+  .ug .beneath__brand-t b { font-size: 13px; white-space: nowrap; }
+  .ug__card { border-radius: 14px; }
+  .ug__head { top: 62px; right: var(--margin); max-width: none; padding: 10px 14px; }
+  .ug__head h1 { margin: 2px 0 0; font-size: 19px; }
+  .ug__head p:last-child { display: none; }
+  .ug__panel { top: auto; right: var(--margin); bottom: calc(7.2rem + var(--safe-b)); left: var(--margin); width: auto; max-height: 36dvh; gap: 9px; }
+  .ug__list { flex-flow: row wrap; }
+  .ug__list button { width: auto; padding: 5px 10px 5px 7px; font-size: 12px; }
+  .ug__text { min-height: 0; font-size: 13px; }
+  .ug__tag { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ug__flow-line { animation: none; }
+  .ug__labels, .ug__flows, .ug__labels g, .ug__flows > g { transition: none; }
+}
